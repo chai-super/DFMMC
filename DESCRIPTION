@@ -1,0 +1,24 @@
+Package: DFMMC
+Title: Dynamic Factor Model Matrix Completion under Logistic Missingness
+Version: 0.1.0
+Authors@R: 
+    person("chai-super", email = "1958383147@qq.com", role = c("aut", "cre"))
+Description: 
+     Implements dynamic factor model matrix completion (DFM-MC) algorithm 
+    for high-dimensional time series with logistic missing patterns.
+    Includes functions for data generation, missing pattern simulation, 
+    and matrix completion.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: 
+    MASS,
+    Matrix,
+    glmnet,
+    stats
+Suggests: 
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
