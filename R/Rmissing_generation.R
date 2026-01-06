@@ -138,7 +138,7 @@ generate_missing_logistic_correct <- function(data_gen, missing_rate = 0.3, d1 =
 
   # 使用glmnet进行带正则化的逻辑回归
   cv_fit <- tryCatch({
-    cv.glmnet(design_matrix, y,
+    glmnet::cv.glmnet(design_matrix, y,
               family = "binomial",
               alpha = 0.5,
               type.measure = "deviance",
@@ -151,7 +151,7 @@ generate_missing_logistic_correct <- function(data_gen, missing_rate = 0.3, d1 =
 
   if (is.null(cv_fit)) {
     lambda_opt <- 0.01
-    logistic_fit <- glmnet(design_matrix, y,
+    logistic_fit <- glmnet::glmnet(design_matrix, y,
                            family = "binomial",
                            alpha = 0.5,
                            lambda = lambda_opt,

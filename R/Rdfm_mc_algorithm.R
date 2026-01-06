@@ -99,7 +99,7 @@ dfm_mc_completion_correct <- function(Y, W, p_est, r = 3, k0 = 4, max_iter = 30,
         if (rcond(F_obs %*% W_diag %*% t(F_obs)) > 1e-10) {
           Q_new[i, ] <- solve(F_obs %*% W_diag %*% t(F_obs)) %*% F_obs %*% W_diag %*% y_obs
         } else {
-          Q_new[i, ] <- ginv(F_obs %*% W_diag %*% t(F_obs)) %*% F_obs %*% W_diag %*% y_obs
+          Q_new[i, ] <- MASS::ginv(F_obs %*% W_diag %*% t(F_obs)) %*% F_obs %*% W_diag %*% y_obs
         }
       } else {
         Q_new[i, ] <- Q[i, ]
@@ -115,7 +115,7 @@ dfm_mc_completion_correct <- function(Y, W, p_est, r = 3, k0 = 4, max_iter = 30,
     for (t in 1:n) {
       obs_idx <- which(W[, t] == 1)
       if (length(obs_idx) >= r) {
-        Q_obs <- Q[obs_idx, , drop = FALSE)
+        Q_obs <- Q[obs_idx, , drop = FALSE]
 y_obs <- Y_obs[obs_idx, t]
 weights <- 1 / p_est[obs_idx, t]
 weights <- pmin(pmax(weights, 1/20), 20)
@@ -125,7 +125,7 @@ W_diag <- diag(weights)
 if (rcond(t(Q_obs) %*% W_diag %*% Q_obs) > 1e-10) {
   F_new[, t] <- solve(t(Q_obs) %*% W_diag %*% Q_obs) %*% t(Q_obs) %*% W_diag %*% y_obs
 } else {
-  F_new[, t] <- ginv(t(Q_obs) %*% W_diag %*% Q_obs) %*% t(Q_obs) %*% W_diag %*% y_obs
+  F_new[, t] <- MASS::ginv(t(Q_obs) %*% W_diag %*% Q_obs) %*% t(Q_obs) %*% W_diag %*% y_obs
 }
       }
     }

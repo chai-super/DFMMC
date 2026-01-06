@@ -100,11 +100,8 @@ generate_factor_data_theory <- function(n, p, delta, noise_var = 0.1) {
     }
   }
 
-  # 确保正定
-  noise_cov <- as.matrix(nearPD(noise_cov)$mat)
-
-  # 生成相关噪声
-  epsilon <- t(mvrnorm(n, rep(0, p), noise_cov))
+  noise_cov <- as.matrix(Matrix::nearPD(noise_cov)$mat)
+  epsilon <- t(MASS::mvrnorm(n, rep(0, p), noise_cov))
 
   # 生成完整数据
   Z <- Theta + epsilon
